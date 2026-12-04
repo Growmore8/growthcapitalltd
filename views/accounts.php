@@ -10,7 +10,7 @@ require BASE_PATH . '/views/partials/page-header.php';
     <div class="container narrow text-center">
         <span class="eyebrow" data-aos="fade-up">Accounts for every trader</span>
         <h2 data-aos="fade-up">Pick a Plan, Start in Minutes</h2>
-        <p class="lead" data-aos="fade-up">Whether you're just starting out or trading serious size, there's a GrowthCapital account built for you. Every account includes access to all markets, our full platform suite and 24/7 support — you can upgrade as you grow.</p>
+        <p class="lead" data-aos="fade-up">Whether you're just starting out or trading serious size, there's a GrowCapital account built for you. Every account includes access to all markets, our full platform suite and 24/7 support — you can upgrade as you grow.</p>
     </div>
 </section>
 

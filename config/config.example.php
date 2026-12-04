@@ -13,7 +13,7 @@ declare(strict_types=1);
  */
 return [
     'app' => [
-        'name'     => 'GrowthCapital',
+        'name'     => 'GrowCapital',
         'license'  => '11064258',
         // No trailing slash. Local dev default below; set to your domain on the VPS.
         'base_url' => 'http://localhost:8000',

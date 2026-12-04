@@ -34,7 +34,7 @@ final class Router
 
         if ($handler === null) {
             http_response_code(404);
-            echo View::render('404', ['title' => 'Page Not Found — GrowthCapital']);
+            echo View::render('404', ['title' => 'Page Not Found — GrowCapital']);
             return;
         }
 

@@ -100,7 +100,7 @@ require BASE_PATH . '/views/partials/page-header.php';
         <div class="income-plan" data-aos="zoom-in">
             <div class="income-plan__body">
                 <span class="eyebrow">Flagship plan</span>
-                <h2>GrowthCapital Income Plan</h2>
+                <h2>GrowCapital Income Plan</h2>
                 <p>A 5-month progressive plan starting from <strong>$25,000</strong> with compounding returns — designed for investors seeking sustained, long-term wealth growth.</p>
                 <ul class="income-plan__points">
                     <li><i class="fa-solid fa-clock"></i> 5-month progressive term</li>

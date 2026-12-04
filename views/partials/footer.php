@@ -5,11 +5,11 @@
         <div class="footer-grid">
             <div class="footer-col footer-col--brand">
                 <a class="brand brand--footer" href="<?= url('/') ?>">
-                    <span class="brand__mark"><img src="<?= logo_mark() ?>" alt="GrowthCapital logo" width="36" height="36"></span>
-                    <span class="brand__name">Growth<strong>Capital</strong></span>
+                    <span class="brand__mark"><img src="<?= logo_mark() ?>" alt="GrowCapital logo" width="36" height="36"></span>
+                    <span class="brand__name">Grow<strong>Capital</strong></span>
                 </a>
                 <p class="footer-about">
-                    GrowthCapital provides access to global financial markets — Forex,
+                    GrowCapital (formerly GrowthCapital) provides access to global financial markets — Forex,
                     Metals, Indices and Cryptocurrencies — with competitive spreads and
                     professional trading platforms.
                 </p>
@@ -80,7 +80,7 @@
             </p>
             <div class="footer-legal__bottom">
                 <p>
-                    &copy; <?= date('Y') ?> <strong><?= e(config('app.name', 'GrowthCapital')) ?></strong>.
+                    &copy; <?= date('Y') ?> <strong><?= e(config('app.name', 'GrowCapital')) ?></strong> (formerly GrowthCapital).
                     All rights reserved. &nbsp;|&nbsp;
                     License Number: <a class="license-link" href="https://find-and-update.company-information.service.gov.uk/company/<?= e(config('app.license', '11064258')) ?>" target="_blank" rel="noopener"><strong><?= e(config('app.license', '11064258')) ?></strong></a>
                 </p>

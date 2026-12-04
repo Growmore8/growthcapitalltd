@@ -3,7 +3,7 @@
     <div class="container auth__inner">
         <div class="auth-card">
             <h1 class="auth-card__title">Client Login</h1>
-            <p class="auth-card__sub">Access your GrowthCapital account.</p>
+            <p class="auth-card__sub">Access your GrowCapital account.</p>
 
             <?php if (!empty($notice)): ?>
                 <div class="alert alert--info"><?= e($notice) ?></div>

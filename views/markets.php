@@ -10,7 +10,7 @@ require BASE_PATH . '/views/partials/page-header.php';
     <div class="container narrow text-center">
         <span class="eyebrow" data-aos="fade-up">One account, every market</span>
         <h2 data-aos="fade-up">Trade the World's Markets in One Place</h2>
-        <p class="lead" data-aos="fade-up">Access more than 180 instruments across four major asset classes from a single GrowthCapital account. Enjoy tight spreads, deep liquidity and lightning-fast execution — whether you trade currencies, commodities, indices or digital assets.</p>
+        <p class="lead" data-aos="fade-up">Access more than 180 instruments across four major asset classes from a single GrowCapital account. Enjoy tight spreads, deep liquidity and lightning-fast execution — whether you trade currencies, commodities, indices or digital assets.</p>
     </div>
 </section>
 

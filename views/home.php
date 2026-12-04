@@ -166,7 +166,7 @@
             <h2>Different Arenas. The Same Pursuit of Excellence.</h2>
             <p>
                 We share the mindset of elite athletes — discipline, precision and
-                performance under pressure. GrowthCapital is proud to support sport at
+                performance under pressure. GrowCapital is proud to support sport at
                 the highest level, bringing that winning spirit to every trade.
             </p>
             <div class="sponsor__logos">
@@ -183,7 +183,7 @@
     <div class="container">
         <div class="split">
             <div class="split__media" data-aos="fade-right">
-                <img src="<?= asset('images/platform-devices.jpg') ?>" alt="GrowthCapital trading platform on laptop and mobile" loading="lazy">
+                <img src="<?= asset('images/platform-devices.jpg') ?>" alt="GrowCapital trading platform on laptop and mobile" loading="lazy">
                 <span class="badge-float"><i class="fa-solid fa-laptop"></i> Desktop · Web · Mobile</span>
             </div>
             <div class="split__content" data-aos="fade-left">
@@ -214,7 +214,7 @@
                 <span class="eyebrow">Advanced charts &amp; market analysis</span>
                 <h2>Powered by TradingView</h2>
                 <p>
-                    GrowthCapital has partnered with <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>,
+                    GrowCapital has partnered with <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>,
                     a global leader in charting and market analysis trusted by millions of traders. Access real-time market data and
                     powerful tools &mdash; explore the <a href="https://www.tradingview.com/screener/" target="_blank" rel="noopener">Stock Screener</a>,
                     stay ahead of market-moving events with the <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">Economic Calendar</a>,
@@ -295,7 +295,7 @@
 <section class="section section--alt">
     <div class="container">
         <div class="section__head" data-aos="fade-up">
-            <span class="eyebrow">Why GrowthCapital</span>
+            <span class="eyebrow">Why GrowCapital</span>
             <h2>Built for Serious Traders</h2>
         </div>
         <div class="grid grid--3">
@@ -437,7 +437,7 @@
 <section class="cta-photo">
     <div class="container" data-aos="zoom-in">
         <h2>Ready to Start Trading?</h2>
-        <p>Open your GrowthCapital account today and access global markets in minutes.</p>
+        <p>Open your GrowCapital account today and access global markets in minutes.</p>
         <a class="btn btn--primary btn--lg" href="<?= url(config('links.register', '/register')) ?>" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Open an Account</a>
     </div>
 </section>

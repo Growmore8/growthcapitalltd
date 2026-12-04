@@ -1,13 +1,13 @@
 <?php
 /** @var string $title */
-$pageTitle = $title ?? 'GrowthCapital';
+$pageTitle = $title ?? 'GrowCapital';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GrowthCapital — global online trading in Forex, Metals, Indices and Cryptocurrencies. Trade with tight spreads on professional platforms.">
+    <meta name="description" content="GrowCapital (formerly GrowthCapital) — global online trading in Forex, Metals, Indices and Cryptocurrencies. Trade with tight spreads on professional platforms.">
     <title><?= e($pageTitle) ?></title>
 <?php $favPng = is_file(BASE_PATH . '/public/favicon.png'); ?>
     <?php if ($favPng): ?>
@@ -75,8 +75,8 @@ $pageTitle = $title ?? 'GrowthCapital';
     <div class="container site-header__inner">
         <div class="site-header__left">
             <a class="brand" href="<?= url('/') ?>">
-                <span class="brand__mark"><img src="<?= logo_mark() ?>" alt="GrowthCapital logo" width="36" height="36"></span>
-                <span class="brand__name">Growth<strong>Capital</strong></span>
+                <span class="brand__mark"><img src="<?= logo_mark() ?>" alt="GrowCapital logo" width="36" height="36"></span>
+                <span class="brand__name">Grow<strong>Capital</strong></span>
             </a>
             <div class="sponsor-badge" title="Official Sponsorship">
                 <span class="sponsor-badge__label">Sponsorship <i>NEW</i></span>

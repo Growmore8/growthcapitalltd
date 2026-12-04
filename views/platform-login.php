@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($title ?? 'Platform Login — GrowthCapital') ?></title>
+    <title><?= e($title ?? 'Platform Login — GrowCapital') ?></title>
     <link rel="icon" type="image/svg+xml" href="<?= url('favicon.svg') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset_v('css/style.css') ?>">
@@ -12,8 +12,8 @@
     <main class="platform">
         <div class="platform__panel">
             <a class="brand brand--platform" href="<?= url('/') ?>">
-                <span class="brand__mark"><img src="<?= logo_mark() ?>" alt="GrowthCapital logo" width="36" height="36"></span>
-                <span class="brand__name">Growth<strong>Capital</strong></span>
+                <span class="brand__mark"><img src="<?= logo_mark() ?>" alt="GrowCapital logo" width="36" height="36"></span>
+                <span class="brand__name">Grow<strong>Capital</strong></span>
             </a>
             <h1>Platform Login</h1>
             <p class="platform__sub">Sign in to access the trading platform.</p>
@@ -32,8 +32,8 @@
                 <div class="form-row">
                     <label for="server">Server</label>
                     <select id="server" name="server">
-                        <option value="live">GrowthCapital-Live</option>
-                        <option value="demo">GrowthCapital-Demo</option>
+                        <option value="live">GrowCapital-Live</option>
+                        <option value="demo">GrowCapital-Demo</option>
                     </select>
                 </div>
                 <button type="submit" class="btn btn--primary btn--block">Sign In</button>

@@ -1,5 +1,5 @@
 <?php
-$pageHeading = 'About GrowthCapital';
+$pageHeading = 'About GrowCapital';
 $pageSub     = 'A leading global trading company built on trust, technology and transparency.';
 $bannerPhoto = true;
 $bannerImg   = 'images/city-skyline.jpg';
@@ -11,13 +11,13 @@ require BASE_PATH . '/views/partials/page-header.php';
     <div class="container">
         <div class="split">
             <div class="split__media" data-aos="fade-right">
-                <img src="<?= asset('images/team-office.jpg') ?>" alt="The GrowthCapital team" loading="lazy">
+                <img src="<?= asset('images/team-office.jpg') ?>" alt="The GrowCapital team" loading="lazy">
                 <a class="badge-float" href="https://find-and-update.company-information.service.gov.uk/company/<?= e(config('app.license', '11064258')) ?>" target="_blank" rel="noopener">License No. <?= e(config('app.license', '11064258')) ?></a>
             </div>
             <div class="split__content" data-aos="fade-left">
                 <span class="eyebrow">Who we are</span>
                 <h2>Innovative Trading Solutions, Worldwide</h2>
-                <p class="lead">GrowthCapital is a leading trading company offering innovative solutions for individuals, institutions and businesses across the globe.</p>
+                <p class="lead">GrowCapital (formerly GrowthCapital) is a leading trading company offering innovative solutions for individuals, institutions and businesses across the globe.</p>
                 <p>We give our clients direct access to the world's financial markets — Forex, Metals, Indices and Cryptocurrencies — through reliable technology, competitive pricing and a team that genuinely cares about your success. Whether you are placing your first trade or managing a sophisticated portfolio, we provide the tools, conditions and support to help you trade with confidence.</p>
                 <p>From day one our philosophy has been simple: keep costs low, keep execution fast, and keep our clients informed. That focus has helped traders in dozens of countries put their capital to work in global markets.</p>
             </div>
@@ -50,7 +50,7 @@ require BASE_PATH . '/views/partials/page-header.php';
             <span class="eyebrow">Our story</span>
             <h2>Built by Traders, for Traders</h2>
         </div>
-        <p data-aos="fade-up">GrowthCapital was founded on a belief that everyone deserves access to professional-grade trading conditions — not just banks and institutions. We saw traders held back by wide spreads, slow execution and opaque pricing, and we set out to change that.</p>
+        <p data-aos="fade-up">GrowCapital was founded on a belief that everyone deserves access to professional-grade trading conditions — not just banks and institutions. We saw traders held back by wide spreads, slow execution and opaque pricing, and we set out to change that.</p>
         <p data-aos="fade-up">Today we combine institutional liquidity with intuitive platforms, so a trader on a mobile phone gets the same quality of execution as a desk in a financial capital. We invest continuously in our technology, our risk management and — most importantly — our people, because markets never sleep and neither does our support team.</p>
         <p data-aos="fade-up">As we grow, our principles stay the same: be transparent, be responsible, and always put the client first.</p>
     </div>
@@ -91,7 +91,7 @@ require BASE_PATH . '/views/partials/page-header.php';
             <div class="split__content" data-aos="fade-right">
                 <span class="eyebrow">Regulated &amp; licensed</span>
                 <h2>Compliance You Can Rely On</h2>
-                <p>GrowthCapital operates under License Number <a class="license-link" href="https://find-and-update.company-information.service.gov.uk/company/<?= e(config('app.license', '11064258')) ?>" target="_blank" rel="noopener"><strong><?= e(config('app.license', '11064258')) ?></strong></a>. We adhere to strict standards covering client-fund handling, transparency and responsible trading.</p>
+                <p>GrowCapital operates under License Number <a class="license-link" href="https://find-and-update.company-information.service.gov.uk/company/<?= e(config('app.license', '11064258')) ?>" target="_blank" rel="noopener"><strong><?= e(config('app.license', '11064258')) ?></strong></a>. We adhere to strict standards covering client-fund handling, transparency and responsible trading.</p>
                 <ul class="split__list">
                     <li><i class="fa-solid fa-shield-halved"></i> Segregated client funds</li>
                     <li><i class="fa-solid fa-file-shield"></i> Strict KYC &amp; AML procedures</li>

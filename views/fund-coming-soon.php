@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mutual Funds — Coming Soon | GrowthCapital</title>
-    <meta name="description" content="GrowthCapital Mutual Funds — launching soon.">
+    <title>Mutual Funds — Coming Soon | GrowCapital</title>
+    <meta name="description" content="GrowCapital Mutual Funds — launching soon.">
     <link rel="icon" type="image/svg+xml" href="<?= url('favicon.svg') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -45,13 +45,13 @@
     <main class="cs">
         <div class="cs__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="grid"></span></div>
         <div class="cs__inner">
-            <svg class="cs__logo" viewBox="0 0 100 100" role="img" aria-label="GrowthCapital">
+            <svg class="cs__logo" viewBox="0 0 100 100" role="img" aria-label="GrowCapital">
                 <path d="M86.04,24.76 A44 44 0 0 0 11.90,28.0 L25.75,36.0 A28 28 0 0 1 72.94,33.94 Z" fill="#7cc242"/>
                 <path d="M9.20,33.52 A44 44 0 0 0 50,94 L50,78 A28 28 0 0 1 24.04,39.51 Z" fill="#f7941e"/>
                 <path d="M56.12,93.57 A44 44 0 0 0 88.85,29.34 L74.72,36.85 A28 28 0 0 1 53.90,77.73 Z" fill="#29a3e0"/>
                 <polygon points="58,27 75,46 66,46 66,75 50,75 50,46 41,46" fill="#15619e"/>
             </svg>
-            <div class="cs__brand">Growth<span>Capital</span> · Mutual Funds</div>
+            <div class="cs__brand">Grow<span>Capital</span> · Mutual Funds</div>
             <span class="pill"><span class="dot"></span> Launching Soon</span>
             <h1>Coming Soon</h1>
             <p class="cs__sub">Our managed Mutual Fund platform is on its way — pool investing, daily profit distribution and a full client dashboard.</p>
@@ -59,7 +59,7 @@
             <p class="cs__note">We're putting the finishing touches in place. Check back shortly.</p>
         </div>
         <div class="cs__foot">
-            &copy; <?= date('Y') ?> GrowthCapital Ltd · License 11064258 &nbsp;|&nbsp; <a href="<?= url('/') ?>">&larr; Back to website</a>
+            &copy; <?= date('Y') ?> GrowCapital (formerly GrowthCapital) · License 11064258 &nbsp;|&nbsp; <a href="<?= url('/') ?>">&larr; Back to website</a>
         </div>
     </main>
 </body>
