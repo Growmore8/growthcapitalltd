@@ -15,7 +15,7 @@
 
     /* External trading-platform links always open in a new tab,
        so the website stays open behind them (a way back is always kept). */
-    document.querySelectorAll('a[href*="trade.growthcapitalltd.com"]').forEach(function (a) {
+    document.querySelectorAll('a[href*="trade.growcapitalltd.com"]').forEach(function (a) {
         a.target = '_blank';
         a.rel = 'noopener';
     });

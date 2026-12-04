@@ -45,9 +45,9 @@ return [
 
     // External auth/platform links (trading platform client area).
     'links' => [
-        'login'         => 'https://trade.growthcapitalltd.com/login',
-        'register'      => 'https://trade.growthcapitalltd.com/register?type=LIVE',
-        'platform'      => 'https://trade.growthcapitalltd.com/login',
-        'webtrader_url' => 'https://trade.growthcapitalltd.com/login',
+        'login'         => 'https://trade.growcapitalltd.com/login',
+        'register'      => 'https://trade.growcapitalltd.com/register?type=LIVE',
+        'platform'      => 'https://trade.growcapitalltd.com/login',
+        'webtrader_url' => 'https://trade.growcapitalltd.com/login',
     ],
 ];
