@@ -11,8 +11,8 @@ $pageTitle = $title ?? 'GrowCapital';
     <title><?= e($pageTitle) ?></title>
 <?php $favPng = is_file(BASE_PATH . '/public/favicon.png'); ?>
     <?php if ($favPng): ?>
-    <link rel="icon" type="image/png" href="<?= url('favicon.png') ?>">
-    <link rel="apple-touch-icon" href="<?= url('favicon.png') ?>">
+    <link rel="icon" type="image/png" href="<?= url('favicon.png') ?>?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= url('apple-touch-icon.png') ?>?v=2">
     <?php else: ?>
     <link rel="icon" type="image/svg+xml" href="<?= url('favicon.svg') ?>">
     <link rel="apple-touch-icon" href="<?= asset('images/logo-mark.svg') ?>">
