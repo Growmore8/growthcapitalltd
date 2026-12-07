@@ -59,7 +59,7 @@
             <p class="cs__note">We're putting the finishing touches in place. Check back shortly.</p>
         </div>
         <div class="cs__foot">
-            &copy; <?= date('Y') ?> GrowCapital (formerly GrowthCapital) · License 11064258 &nbsp;|&nbsp; <a href="<?= url('/') ?>">&larr; Back to website</a>
+            &copy; <?= date('Y') ?> GrowCapital · License 09167133 &nbsp;|&nbsp; <a href="<?= url('/') ?>">&larr; Back to website</a>
         </div>
     </main>
 </body>

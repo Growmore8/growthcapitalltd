@@ -14,7 +14,7 @@ declare(strict_types=1);
 return [
     'app' => [
         'name'     => 'GrowCapital',
-        'license'  => '11064258',
+        'license'  => '09167133',
         // No trailing slash. Local dev default below; set to your domain on the VPS.
         'base_url' => 'http://localhost:8000',
         'env'      => 'local', // local | production
@@ -35,10 +35,10 @@ return [
         'phone'    => '+44 7451 209400',
         'whatsapp' => '+44 7451 209400',
         'telegram' => '+44 7451 209400',
-        'address'  => 'No. 145, WeWork Building, City Road, London EC1V 1AZ, United Kingdom',
-        'map_query' => '145 City Road, London EC1V 1AZ, United Kingdom',
+        'address'  => '143 Station Road, Hampton, Middlesex, England, TW12 2AL',
+        'map_query' => '143 Station Road, Hampton TW12 2AL, United Kingdom',
         'offices'  => [
-            ['city' => 'London, United Kingdom', 'address' => 'No. 145, WeWork Building, City Road, London EC1V 1AZ, United Kingdom', 'map' => '145 City Road, London EC1V 1AZ'],
+            ['city' => 'Hampton, United Kingdom', 'address' => '143 Station Road, Hampton, Middlesex, England, TW12 2AL', 'map' => '143 Station Road, Hampton TW12 2AL'],
             ['city' => 'Dubai, UAE', 'address' => 'International Business Tower, Al A\'amal Street, Business Bay, Dubai, United Arab Emirates', 'map' => 'International Business Tower, Business Bay, Dubai'],
         ],
     ],

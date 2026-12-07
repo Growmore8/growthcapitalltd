@@ -1,6 +1,6 @@
 # GrowthCapital Website
 
-Corporate trading website for **GrowthCapital** (License Number: **11064258**).
+Corporate trading website for **GrowthCapital** (License Number: **09167133**).
 Built with **PHP** (front-controller architecture) and **MySQL**, with custom CSS/JS.
 
 Design reference: [IC Markets](https://www.icmarkets.com/global/en/) ·
@@ -84,7 +84,7 @@ Open <http://localhost:8000>.
 ## Status
 
 - ✅ Professional structure, routing, layout, responsive design
-- ✅ Footer shows company name + License Number 11064258
+- ✅ Footer shows company name + License Number 09167133
 - ✅ Login / Register buttons + routing prepared
 - ⏳ Login/Register **functionality** to be implemented later
 - ⏳ Real auth/platform links to be supplied later

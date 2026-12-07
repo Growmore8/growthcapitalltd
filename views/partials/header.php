@@ -7,7 +7,7 @@ $pageTitle = $title ?? 'GrowCapital';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GrowCapital (formerly GrowthCapital) — global online trading in Forex, Metals, Indices and Cryptocurrencies. Trade with tight spreads on professional platforms.">
+    <meta name="description" content="GrowCapital — global online trading in Forex, Metals, Indices and Cryptocurrencies. Trade with tight spreads on professional platforms.">
     <title><?= e($pageTitle) ?></title>
 <?php $favPng = is_file(BASE_PATH . '/public/favicon.png'); ?>
     <?php if ($favPng): ?>

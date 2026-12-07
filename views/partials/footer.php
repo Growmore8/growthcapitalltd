@@ -9,7 +9,7 @@
                     <span class="brand__name">Grow<strong>Capital</strong></span>
                 </a>
                 <p class="footer-about">
-                    GrowCapital (formerly GrowthCapital) provides access to global financial markets — Forex,
+                    GrowCapital provides access to global financial markets — Forex,
                     Metals, Indices and Cryptocurrencies — with competitive spreads and
                     professional trading platforms.
                 </p>
@@ -17,7 +17,7 @@
                 $footOffices = config('contact.offices');
                 if (!$footOffices) {
                     $footOffices = [
-                        ['city' => 'London', 'address' => 'No. 145, WeWork Building, City Road, London EC1V 1AZ, UK'],
+                        ['city' => 'Hampton', 'address' => '143 Station Road, Hampton, Middlesex, England, TW12 2AL'],
                         ['city' => 'Dubai', 'address' => "International Business Tower, Al A'amal Street, Business Bay, Dubai, UAE"],
                     ];
                 }
@@ -80,9 +80,9 @@
             </p>
             <div class="footer-legal__bottom">
                 <p>
-                    &copy; <?= date('Y') ?> <strong><?= e(config('app.name', 'GrowCapital')) ?></strong> (formerly GrowthCapital).
+                    &copy; <?= date('Y') ?> <strong><?= e(config('app.name', 'GrowCapital')) ?></strong>.
                     All rights reserved. &nbsp;|&nbsp;
-                    License Number: <a class="license-link" href="https://find-and-update.company-information.service.gov.uk/company/<?= e(config('app.license', '11064258')) ?>" target="_blank" rel="noopener"><strong><?= e(config('app.license', '11064258')) ?></strong></a>
+                    License Number: <a class="license-link" href="https://find-and-update.company-information.service.gov.uk/company/<?= e(config('app.license', '09167133')) ?>" target="_blank" rel="noopener"><strong><?= e(config('app.license', '09167133')) ?></strong></a>
                 </p>
                 <ul class="footer-legal__links">
                     <li><a href="#">Privacy Policy</a></li>

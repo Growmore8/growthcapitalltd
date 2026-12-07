@@ -35,7 +35,7 @@ mysql -u growthcapital_user -p growthcapital < database/schema.sql
 ```
 `config/config.php` production values:
 ```php
-'app' => ['name'=>'GrowthCapital','license'=>'11064258',
+'app' => ['name'=>'GrowthCapital','license'=>'09167133',
           'base_url'=>'https://growthcapitalltd.com','env'=>'production','debug'=>false],
 'db'  => ['host'=>'127.0.0.1','port'=>'3306','name'=>'growthcapital',
           'user'=>'growthcapital_user','pass'=>'YOUR_DB_PASSWORD','charset'=>'utf8mb4'],
