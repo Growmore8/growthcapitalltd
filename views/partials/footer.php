@@ -97,6 +97,46 @@
 <?php /* Calculator widget only on pages that opt in (e.g. Mutual Funds). */ ?>
 <?php if (!empty($showCalculator)) { require BASE_PATH . '/views/partials/calculator-widget.php'; } ?>
 
+<?php if (is_christmas()): ?>
+<!-- Christmas snowfall (light, non-blocking, off for reduced-motion users) -->
+<canvas id="snowfall" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
+<script>
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.getElementById('snowfall'), x = c.getContext('2d'), flakes = [], w, h, dpr, raf;
+    function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.min(110, Math.round(w / 14));
+        while (flakes.length < n) flakes.push(make(true));
+        flakes.length = n;
+    }
+    function make(anyY) {
+        return { x: Math.random() * w, y: anyY ? Math.random() * h : -10, r: 1 + Math.random() * 2.6,
+                 s: .35 + Math.random() * 1.1, d: Math.random() * 6.28, o: .45 + Math.random() * .5 };
+    }
+    function tick() {
+        x.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .45;
+            if (f.y > h + 8 || f.x < -8 || f.x > w + 8) { flakes[i] = make(false); continue; }
+            x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.2832);
+            x.fillStyle = 'rgba(255,255,255,' + f.o + ')'; x.fill();
+            x.lineWidth = .6; x.strokeStyle = 'rgba(140,165,200,' + (f.o * .45) + ')'; x.stroke(); // visible on white sections too
+        }
+        raf = requestAnimationFrame(tick);
+    }
+    size(); tick();
+    window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) cancelAnimationFrame(raf); else tick();
+    });
+})();
+</script>
+<?php endif; ?>
+
 <!-- AOS — Animate On Scroll -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <!-- GSAP + ScrollTrigger (cinematic motion) -->

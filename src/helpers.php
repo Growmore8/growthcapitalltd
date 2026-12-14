@@ -175,3 +175,22 @@ if (!function_exists('is_active')) {
         return $current === $target ? $class : '';
     }
 }
+
+if (!function_exists('is_christmas')) {
+    /**
+     * Christmas season switch (snowfall + festive hero).
+     * config('season.christmas'): true = force on, false = force off,
+     * anything else / unset = automatic, 1 Dec – 6 Jan.
+     */
+    function is_christmas(): bool
+    {
+        $mode = config('season.christmas', 'auto');
+        if (is_bool($mode)) {
+            return $mode;
+        }
+        $m = (int) date('n');
+        $d = (int) date('j');
+
+        return $m === 12 || ($m === 1 && $d <= 6);
+    }
+}

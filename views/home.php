@@ -1,3 +1,137 @@
+<?php if (is_christmas()): ?>
+<!-- ===================== Christmas hero (2 slides, auto 1 Dec – 6 Jan) ===================== -->
+<style>
+.xmas .slide::before{background:none}
+.xmas .slide::after{background:radial-gradient(circle,rgba(255,206,84,.22),transparent 65%)}
+.xmas-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.xmas-bg--1{background:radial-gradient(60% 80% at 78% 45%,#d4202f 0%,#a3101d 38%,#6e0812 72%,#3d040a 100%)}
+.xmas-bg--2{background:radial-gradient(55% 75% at 76% 50%,#e52b3a 0%,#b2121f 40%,#760913 75%,#40040b 100%)}
+.xmas-bg::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 12% 22%,rgba(255,214,107,.35) 0 3px,transparent 4px),
+  radial-gradient(circle at 30% 78%,rgba(255,255,255,.25) 0 2px,transparent 3px),
+  radial-gradient(circle at 52% 14%,rgba(255,214,107,.3) 0 2px,transparent 3px),
+  radial-gradient(circle at 88% 82%,rgba(255,214,107,.35) 0 3px,transparent 4px),
+  radial-gradient(circle at 64% 90%,rgba(255,255,255,.2) 0 2px,transparent 3px),
+  radial-gradient(circle at 6% 60%,rgba(255,255,255,.18) 0 2px,transparent 3px)}
+.xmas-bg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:
+  radial-gradient(60px 34px at 8% 100%,#fff 98%,transparent),radial-gradient(90px 40px at 26% 100%,#f4f8fd 98%,transparent),
+  radial-gradient(70px 30px at 47% 100%,#fff 98%,transparent),radial-gradient(110px 44px at 70% 100%,#f4f8fd 98%,transparent),
+  radial-gradient(80px 36px at 92% 100%,#fff 98%,transparent);opacity:.92}
+/* left text side darkened for contrast */
+.xmas .slide__shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(40,3,8,.7) 0%,rgba(40,3,8,.35) 45%,transparent 70%)}
+.xmas .slide h1{font-size:clamp(1.9rem,3.6vw,3.1rem);margin-bottom:12px}
+.xmas .slide__actions{margin-top:22px}
+.xmas .slide__tnc{margin-top:12px;font-size:.74rem}
+.xmas .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffd76a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin-bottom:14px}
+.xmas h1 .gold{color:#ffd76a;text-shadow:0 0 28px rgba(255,215,106,.55)}
+.xmas .btn--gold{background:linear-gradient(180deg,#ffe08a,#f2b82f);color:#5a0710;font-weight:800;border:0}
+.xmas .btn--gold:hover{filter:brightness(1.06)}
+.xmas .btn--ghost{border-color:rgba(255,255,255,.55);color:#fff}
+/* hanging ornaments */
+.orn{position:absolute;top:0;z-index:1;width:2px;background:linear-gradient(#ffd76a,rgba(255,215,106,.4));transform-origin:top center;animation:swing 4s ease-in-out infinite}
+.orn::after{content:'';position:absolute;left:50%;bottom:-26px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7 0 18%,transparent 19%),var(--c);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.orn::before{content:'';position:absolute;left:50%;bottom:4px;width:10px;height:6px;margin-left:-5px;background:#e0b84a;border-radius:2px}
+@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* right-side art */
+.xmas-art{position:absolute;z-index:1;right:7%;top:50%;transform:translateY(-50%);width:min(40vw,460px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.xmas-art .halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,215,106,.35),transparent 65%);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.03)}}
+.xmas-art .tree{font-size:min(26vw,300px);color:#1f8f4e;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.xmas-art .star{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-size:min(6vw,64px);color:#ffd76a;filter:drop-shadow(0 0 18px rgba(255,215,106,.9));animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+.xmas-art .gift{position:absolute;bottom:4%;font-size:min(8vw,92px);filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.xmas-art .gift--a{left:2%;color:#ffd76a}.xmas-art .gift--b{right:4%;color:#fff;font-size:min(6.5vw,74px)}
+/* cashback badge */
+.cb-badge{position:absolute;inset:8%;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle at 35% 30%,#ffeaa8,#f2b82f 55%,#c98a12);box-shadow:0 0 0 10px rgba(255,215,106,.18),0 0 0 22px rgba(255,215,106,.08),0 30px 60px rgba(0,0,0,.45);color:#5a0710;animation:glow 3s ease-in-out infinite}
+.cb-badge b{font-size:min(13vw,150px);font-weight:900;line-height:.9;letter-spacing:-.04em}
+.cb-badge span{font-size:min(2.6vw,28px);font-weight:900;letter-spacing:.22em}
+.cb-badge small{font-size:min(1.4vw,15px);font-weight:700;margin-top:6px;opacity:.85}
+.xmas-art .bow{position:absolute;top:-2%;left:50%;transform:translateX(-50%);font-size:min(7vw,80px);color:#fff;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));z-index:2}
+.xmas-art .coin{position:absolute;color:#ffd76a;font-size:min(4vw,44px);filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));animation:floaty 6s ease-in-out infinite}
+.xmas-art .coin--1{left:-6%;top:22%}.xmas-art .coin--2{right:-4%;bottom:16%;animation-delay:1.2s}.xmas-art .coin--3{left:6%;bottom:2%;animation-delay:.6s;font-size:min(3vw,32px)}
+.xmas .offer-steps{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;padding:0;list-style:none;color:#ffe9b0;font-weight:600;font-size:.95rem}
+.xmas .offer-steps i{color:#ffd76a;margin-right:6px}
+@media(max-width:940px){
+  .xmas-art{right:50%;transform:translate(50%,0);top:auto;bottom:70px;width:min(58vw,260px);opacity:.28}
+  .xmas .slide__shade{background:linear-gradient(180deg,rgba(40,3,8,.55),rgba(40,3,8,.35))}
+  .orn{display:none}
+  .xmas .carousel__arrow{display:none}
+  .xmas .carousel__track{height:clamp(620px,88vh,800px)}
+  .xmas-bg::after{height:54px}
+}
+@media(max-width:560px){
+  .xmas .offer-steps{display:none}
+  .xmas .slide p{font-size:.98rem}
+}
+</style>
+<section class="carousel xmas" id="heroCarousel" aria-roledescription="carousel" aria-label="Christmas offers">
+    <div class="carousel__track">
+
+        <!-- Slide 1: Merry Christmas -->
+        <div class="slide slide--active" role="group" aria-label="1 of 2">
+            <div class="xmas-bg xmas-bg--1" aria-hidden="true"></div>
+            <span class="orn" style="left:46%;height:90px;--c:#ffd76a" aria-hidden="true"></span>
+            <span class="orn" style="left:58%;height:150px;--c:#1f8f4e;animation-delay:.7s" aria-hidden="true"></span>
+            <span class="orn" style="left:92%;height:70px;--c:#fff;animation-delay:1.3s" aria-hidden="true"></span>
+            <span class="slide__shade" aria-hidden="true"></span>
+            <div class="xmas-art" aria-hidden="true">
+                <span class="halo"></span>
+                <i class="fa-solid fa-tree tree"></i>
+                <i class="fa-solid fa-star star"></i>
+                <i class="fa-solid fa-gift gift gift--a"></i>
+                <i class="fa-solid fa-gift gift gift--b"></i>
+            </div>
+            <div class="container">
+                <div class="slide__inner">
+                    <span class="eyebrow"><i class="fa-regular fa-snowflake"></i> Season's Greetings</span>
+                    <h1>Merry Christmas<br><span class="gold">&amp; Happy New Year <?= (int) date('n') === 1 ? date('Y') : date('Y') + 1 ?></span></h1>
+                    <p>Celebrate the season with GrowCapital — trade Forex, Metals, Indices &amp; Crypto with raw spreads from 0.0 pips and lightning-fast execution.</p>
+                    <div class="slide__actions">
+                        <a class="btn btn--gold btn--lg" href="<?= url(config('links.register', '/register')) ?>" target="_blank" rel="noopener">Start Trading <i class="fa-solid fa-arrow-right-long"></i></a>
+                        <a class="btn btn--ghost btn--lg" href="<?= url('markets') ?>">Explore Markets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: 10% cashback -->
+        <div class="slide" role="group" aria-label="2 of 2">
+            <div class="xmas-bg xmas-bg--2" aria-hidden="true"></div>
+            <span class="orn" style="left:52%;height:110px;--c:#ffd76a;animation-delay:.4s" aria-hidden="true"></span>
+            <span class="orn" style="left:95%;height:80px;--c:#1f8f4e;animation-delay:1s" aria-hidden="true"></span>
+            <span class="slide__shade" aria-hidden="true"></span>
+            <div class="xmas-art" aria-hidden="true">
+                <div class="cb-badge"><b>10%</b><span>CASHBACK</span><small>on your first $200 deposit</small></div>
+                <i class="fa-solid fa-ribbon bow"></i>
+                <i class="fa-solid fa-coins coin coin--1"></i>
+                <i class="fa-solid fa-coins coin coin--2"></i>
+                <i class="fa-solid fa-coins coin coin--3"></i>
+            </div>
+            <div class="container">
+                <div class="slide__inner">
+                    <span class="eyebrow"><i class="fa-solid fa-gift"></i> Christmas Offer</span>
+                    <h1>Get <span class="gold">10% Cashback</span><br>on Your First $200 Deposit</h1>
+                    <p>Open a live account, fund it with $200 and we'll credit 10% cash back to your account — our Christmas gift to new traders.</p>
+                    <ul class="offer-steps">
+                        <li><i class="fa-solid fa-user-plus"></i>Open account</li>
+                        <li><i class="fa-solid fa-wallet"></i>Deposit $200</li>
+                        <li><i class="fa-solid fa-gift"></i>Get $20 back</li>
+                    </ul>
+                    <div class="slide__actions">
+                        <a class="btn btn--gold btn--lg" href="<?= url(config('links.register', '/register')) ?>" target="_blank" rel="noopener">Claim My Cashback <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                    <p class="slide__tnc">Limited-time Christmas offer for new clients. Terms &amp; conditions apply.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <button class="carousel__arrow carousel__arrow--prev" id="carouselPrev" aria-label="Previous slide">&#8249;</button>
+    <button class="carousel__arrow carousel__arrow--next" id="carouselNext" aria-label="Next slide">&#8250;</button>
+    <div class="carousel__dots" id="carouselDots" role="tablist"></div>
+</section>
+<?php else: ?>
 <!-- ===================== Animated hero ===================== -->
 <section class="hero2" id="hero">
     <div class="hero2__bg" aria-hidden="true">
@@ -54,6 +188,7 @@
 
     </div>
 </section>
+<?php endif; ?>
 
 <!-- ===================== Live market ticker (powered by TradingView) ===================== -->
 <div class="tv-tape">
