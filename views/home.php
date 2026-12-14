@@ -1,64 +1,50 @@
 <?php if (is_christmas()): ?>
-<?php require_once BASE_PATH . '/views/partials/xmas-art.php'; $xmYear = (int) date('n') === 1 ? (int) date('Y') : (int) date('Y') + 1; ?>
-<!-- ===================== Christmas hero (2 slides, auto 1 Dec – 6 Jan) ===================== -->
+<?php $xmYear = (int) date('n') === 1 ? (int) date('Y') : (int) date('Y') + 1; ?>
+<!-- ===================== Christmas hero (2 photo slides, auto 1 Dec – 6 Jan) ===================== -->
+<link rel="preload" as="image" href="<?= asset_v('images/xmas1-desktop.jpg') ?>" media="(min-width: 941px)">
+<link rel="preload" as="image" href="<?= asset_v('images/xmas1-mobile.jpg') ?>" media="(max-width: 940px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
+.xmas{background:#06301d}
 .xmas .slide::before,.xmas .slide::after{display:none}
-.xm-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(85% 110% at 74% 30%,#1b8d57 0%,#0f6340 34%,#083f27 66%,#031a10 100%)}
-.xm-bg--2{background:radial-gradient(85% 110% at 70% 38%,#1f9a60 0%,#106a44 34%,#08432a 66%,#031a10 100%)}
-.xm-bokeh{position:absolute;border-radius:50%;filter:blur(2px);background:radial-gradient(circle,rgba(255,221,128,.55),rgba(255,221,128,0) 70%)}
-.xm-flake{position:absolute;color:rgba(255,255,255,.22)}
-.xm-snow{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:130px}
-.xm-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,22,13,.78) 0%,rgba(2,22,13,.45) 38%,rgba(2,22,13,0) 62%)}
-.xm-art{position:absolute;z-index:1;right:0;top:0;bottom:0;width:56%;pointer-events:none}
-.xm-art svg{position:absolute;display:block;overflow:visible}
-.xm-pine{width:72%;top:-16%;right:-16%;transform:rotate(166deg);filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}
-.xm-pine--b{width:46%;top:auto;right:auto;left:-30%;bottom:-10%;transform:rotate(-24deg)}
-.xm-pine--tl{position:absolute;z-index:1;width:30%;top:-14%;left:-7%;transform:rotate(18deg);opacity:.85;pointer-events:none}
-.xm-hang{position:absolute;top:0;z-index:1;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:xmSwing 5s ease-in-out infinite}
-.xm-hang::before{content:'';width:2px;height:var(--h);background:linear-gradient(#f6d27a,#c99a3a)}
-.xm-hang svg{position:static;width:var(--s);height:auto;margin-top:-4px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
-@keyframes xmSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.xm-star{filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));animation:xmFloat 7s ease-in-out infinite}
-@keyframes xmFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 8deg))}}
-.xm-gift{filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
-.xm-coins{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
-.xm-glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,215,106,.35),transparent 65%);animation:xmGlow 3.2s ease-in-out infinite}
-@keyframes xmGlow{0%,100%{opacity:.55}50%{opacity:1}}
+/* Photo layer: desktop art on the right, text on the calm left */
+.xm-photo{position:absolute;inset:0;z-index:0;background:#06301d var(--d) no-repeat 78% 100%/cover}
+.slide--active .xm-photo{animation:xmZoom 9s ease-out both}
+@keyframes xmZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.xm-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,24,14,.72) 0%,rgba(3,24,14,.45) 34%,rgba(3,24,14,0) 58%),linear-gradient(0deg,rgba(3,24,14,.25),transparent 30%)}
 /* type */
-.xmas .slide__inner{max-width:600px}
-.xm-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#f6d27a;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin-bottom:6px}
-.xm-merry{color:#e9f7ee;font-weight:800;letter-spacing:.5em;font-size:clamp(1rem,1.7vw,1.4rem);margin:4px 0 -6px 4px}
+.xmas .slide__inner{max-width:600px;position:relative;z-index:2}
+.xm-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#f6d27a;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.xm-merry{color:#f1faf4;font-weight:800;letter-spacing:.5em;font-size:clamp(1rem,1.7vw,1.4rem);margin:4px 0 -6px 4px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .xmas .slide .xm-script{font-family:'Kaushan Script',cursive;font-weight:400;color:#fff;font-size:clamp(3.6rem,8.4vw,7.2rem);line-height:1.02;margin:0;letter-spacing:0;
-  text-shadow:0 3px 0 rgba(0,0,0,.15),0 12px 40px rgba(0,0,0,.35)}
-.xmas .slide .xm-script--gold{font-family:'Great Vibes',cursive;color:#f6d27a;font-size:clamp(2.6rem,5vw,4rem);line-height:1;text-shadow:0 0 26px rgba(246,210,122,.35)}
-.xm-ribbon-wrap{display:inline-block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));margin:12px 0 4px}
+  text-shadow:0 3px 0 rgba(0,0,0,.18),0 12px 40px rgba(0,0,0,.45)}
+.xmas .slide .xm-script--gold{font-family:'Great Vibes',cursive;color:#f6d27a;font-size:clamp(2.6rem,5vw,4rem);line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.xm-ribbon-wrap{display:inline-block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));margin:12px 0 4px}
 .xm-ribbon{display:inline-block;padding:11px 40px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#4a3104;font-size:clamp(.9rem,1.45vw,1.2rem);
   background:linear-gradient(180deg,#fff3c4 0%,#f3c752 46%,#d49a28 54%,#f7da84 100%);clip-path:polygon(0 0,100% 0,95.5% 50%,100% 100%,0 100%,4.5% 50%)}
-.xmas .slide .xm-big{white-space:nowrap;font-weight:900;color:#fff;font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:.95;letter-spacing:-.02em;margin:2px 0 0;text-shadow:0 10px 36px rgba(0,0,0,.3)}
+.xmas .slide .xm-big{white-space:nowrap;font-weight:900;color:#fff;font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:.95;letter-spacing:-.02em;margin:2px 0 0;text-shadow:0 10px 36px rgba(0,0,0,.45)}
 .xm-gold{background:linear-gradient(180deg,#fff4c9 0%,#f6cf5d 48%,#c98b1b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.xmas .slide p{color:#dcefe4;font-size:clamp(1rem,1.4vw,1.15rem);margin-top:12px}
+.xmas .slide p{color:#e6f4ec;font-size:clamp(1rem,1.4vw,1.15rem);margin-top:12px;text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .xmas .slide__actions{margin-top:22px}
-.xmas .slide p.slide__tnc{margin-top:12px;font-size:.74rem;color:#a9cbb8}
+.xmas .slide p.slide__tnc{margin-top:12px;font-size:.74rem;color:#b9d6c6}
 .xmas .btn--gold{background:linear-gradient(180deg,#ffe597,#f0b92e);color:#3d2803;font-weight:800;border:0;box-shadow:0 10px 24px rgba(240,185,46,.35)}
 .xmas .btn--red{background:linear-gradient(180deg,#ec3a47,#b3141f);color:#fff;font-weight:800;border:2px solid #f6d27a;box-shadow:0 10px 24px rgba(179,20,31,.45)}
 .xmas .btn--gold:hover,.xmas .btn--red:hover{filter:brightness(1.07)}
-.xmas .btn--ghost{border-color:rgba(255,255,255,.6);color:#fff}
-.xm-steps{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;color:#e9f7ee;font-weight:600;font-size:.95rem}
+.xmas .btn--ghost{border-color:rgba(255,255,255,.7);color:#fff;background:rgba(0,0,0,.15)}
+.xm-steps{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;color:#f1faf4;font-weight:600;font-size:.95rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .xm-steps i{color:#f6d27a;margin-right:6px}
-.xmas .carousel__dots button{background:rgba(6,58,36,.35)}
+.xmas .carousel__dots button{background:rgba(6,48,29,.45)}
 .xmas .carousel__dots button.active{background:#c8102e}
+/* Phones & tablets: portrait photo, text in the calm top area */
 @media(max-width:940px){
-  .xmas .carousel__track{height:clamp(680px,92vh,820px)}
+  .xm-photo{background-image:var(--m);background-position:50% 100%}
+  .xmas .carousel__track{height:clamp(700px,94vh,860px)}
   .xmas .slide{align-items:flex-start;padding-top:34px}
   .xmas .slide__inner{margin:0 auto;text-align:center}
   .xmas .slide__actions,.xm-steps{justify-content:center}
-  .xm-shade{background:linear-gradient(180deg,rgba(2,22,13,.55) 0%,rgba(2,22,13,.2) 60%,transparent)}
-  .xm-art{width:100%;top:auto;height:44%}
-  .xm-art .xm-pine{display:none}
-  .xm-pine--tl{width:72%;top:-9%;left:auto;right:-26%;transform:rotate(162deg);opacity:.75}
-  .xm-hang{display:none}
+  .xm-shade{background:linear-gradient(180deg,rgba(3,24,14,.5) 0%,rgba(3,24,14,.2) 50%,transparent 62%)}
   .xmas .carousel__arrow{display:none}
 }
 @media(max-width:560px){
@@ -66,38 +52,15 @@
   .xmas .slide p{font-size:.95rem}
   .xm-ribbon{padding:9px 28px}
 }
-@media(prefers-reduced-motion:reduce){.xm-hang,.xm-star,.xm-glow{animation:none}}
+@media(prefers-reduced-motion:reduce){.slide--active .xm-photo{animation:none}}
 </style>
 <section class="carousel xmas" id="heroCarousel" aria-roledescription="carousel" aria-label="Christmas offers">
     <div class="carousel__track">
 
         <!-- Slide 1: Merry Christmas -->
         <div class="slide slide--active" role="group" aria-label="1 of 2">
-            <div class="xm-bg" aria-hidden="true">
-                <span class="xm-bokeh" style="width:90px;height:90px;left:44%;top:18%"></span>
-                <span class="xm-bokeh" style="width:46px;height:46px;left:58%;top:62%"></span>
-                <span class="xm-bokeh" style="width:130px;height:130px;left:86%;top:52%;opacity:.6"></span>
-                <span class="xm-bokeh" style="width:34px;height:34px;left:12%;top:72%"></span>
-                <i class="fa-regular fa-snowflake xm-flake" style="left:40%;top:12%;font-size:22px"></i>
-                <i class="fa-regular fa-snowflake xm-flake" style="left:52%;top:46%;font-size:30px"></i>
-                <i class="fa-regular fa-snowflake xm-flake" style="left:6%;top:30%;font-size:18px"></i>
-                <?= xmas_snowbank('xm-snow') ?>
-            </div>
-            <?= xmas_pine(7, 300, 'xm-pine--tl') ?>
+            <div class="xm-photo" aria-hidden="true" style="--d:url('<?= asset_v('images/xmas1-desktop.jpg') ?>');--m:url('<?= asset_v('images/xmas1-mobile.jpg') ?>')"></div>
             <span class="xm-shade" aria-hidden="true"></span>
-            <div class="xm-art" aria-hidden="true">
-                <?= xmas_pine(3, 360, 'xm-pine') ?>
-                <span class="xm-hang" style="left:12%;--h:70px;--s:64px"><?= xmas_ornament('gold') ?></span>
-                <span class="xm-hang" style="left:30%;--h:130px;--s:52px;animation-delay:.8s"><?= xmas_ornament('red') ?></span>
-                <span class="xm-hang" style="left:46%;--h:40px;--s:42px;animation-delay:1.4s"><?= xmas_ornament('silver') ?></span>
-                <span class="xm-glow" style="width:60%;height:60%;left:24%;top:30%"></span>
-                <?= str_replace('<svg ', '<svg style="width:15%;left:66%;top:30%;--r:12deg" ', xmas_star('#ffe08a', '#d39a2c', 5, 'xm-star')) ?>
-                <?= str_replace('<svg ', '<svg style="width:9%;left:16%;top:40%;--r:-14deg;animation-delay:1s" ', xmas_star('#ef3b48', '#a4121c', 5, 'xm-star')) ?>
-                <?= str_replace('<svg ', '<svg style="width:7%;left:88%;top:58%;--r:20deg;animation-delay:2s" ', xmas_star('#ffffff', '#cdd7e2', 5, 'xm-star')) ?>
-                <?= str_replace('<svg ', '<svg style="width:26%;right:6%;bottom:12%" ', xmas_gift('#d9b48a', '#a9825a', '#ecd0a8', '#c8102e', '#8e0b20', 'xm-gift')) ?>
-                <?= str_replace('<svg ', '<svg style="width:36%;left:30%;bottom:9%" ', xmas_gift('#c8102e', '#8e0b20', '#e2283e', '#f2c14e', '#b8862b', 'xm-gift')) ?>
-                <?= str_replace('<svg ', '<svg style="width:18%;left:14%;bottom:8%" ', xmas_gift('#f4c94f', '#c4931f', '#ffe08a', '#c8102e', '#8e0b20', 'xm-gift')) ?>
-            </div>
             <div class="container">
                 <div class="slide__inner">
                     <span class="xm-eyebrow"><i class="fa-regular fa-snowflake"></i> Season's Greetings from GrowCapital</span>
@@ -115,29 +78,8 @@
 
         <!-- Slide 2: 10% cashback -->
         <div class="slide" role="group" aria-label="2 of 2">
-            <div class="xm-bg xm-bg--2" aria-hidden="true">
-                <span class="xm-bokeh" style="width:110px;height:110px;left:48%;top:14%"></span>
-                <span class="xm-bokeh" style="width:52px;height:52px;left:64%;top:66%"></span>
-                <span class="xm-bokeh" style="width:80px;height:80px;left:90%;top:30%;opacity:.7"></span>
-                <i class="fa-regular fa-snowflake xm-flake" style="left:44%;top:56%;font-size:26px"></i>
-                <i class="fa-regular fa-snowflake xm-flake" style="left:9%;top:18%;font-size:20px"></i>
-                <?= xmas_snowbank('xm-snow') ?>
-            </div>
-            <?= xmas_pine(11, 300, 'xm-pine--tl') ?>
+            <div class="xm-photo" aria-hidden="true" style="--d:url('<?= asset_v('images/xmas2-desktop.jpg') ?>');--m:url('<?= asset_v('images/xmas2-mobile.jpg') ?>')"></div>
             <span class="xm-shade" aria-hidden="true"></span>
-            <div class="xm-art" aria-hidden="true">
-                <?= xmas_pine(5, 360, 'xm-pine') ?>
-                <span class="xm-hang" style="left:20%;--h:96px;--s:56px"><?= xmas_ornament('red') ?></span>
-                <span class="xm-hang" style="left:40%;--h:50px;--s:46px;animation-delay:1s"><?= xmas_ornament('gold') ?></span>
-                <span class="xm-glow" style="width:66%;height:66%;left:18%;top:22%"></span>
-                <?= str_replace('<svg ', '<svg style="width:22%;left:38%;top:20%;--r:-8deg" ', xmas_star('#ffe08a', '#d39a2c', 5, 'xm-star')) ?>
-                <?= str_replace('<svg ', '<svg style="width:10%;left:74%;top:34%;--r:16deg;animation-delay:1.4s" ', xmas_star('#ef3b48', '#a4121c', 5, 'xm-star')) ?>
-                <?= str_replace('<svg ', '<svg style="width:7%;left:12%;top:46%;--r:-20deg;animation-delay:.6s" ', xmas_star('#ffffff', '#cdd7e2', 5, 'xm-star')) ?>
-                <?= str_replace('<svg ', '<svg style="width:17%;left:20%;bottom:9%" ', xmas_coins(7, 'xm-coins')) ?>
-                <?= str_replace('<svg ', '<svg style="width:14%;left:36%;bottom:8%" ', xmas_coins(4, 'xm-coins')) ?>
-                <?= str_replace('<svg ', '<svg style="width:30%;left:52%;bottom:9%" ', xmas_gift('#c8102e', '#8e0b20', '#e2283e', '#f2c14e', '#b8862b', 'xm-gift')) ?>
-                <?= str_replace('<svg ', '<svg style="width:16%;right:4%;bottom:8%" ', xmas_gift('#f4c94f', '#c4931f', '#ffe08a', '#c8102e', '#8e0b20', 'xm-gift')) ?>
-            </div>
             <div class="container">
                 <div class="slide__inner">
                     <div class="xm-script xm-script--gold">Christmas Offer</div>
