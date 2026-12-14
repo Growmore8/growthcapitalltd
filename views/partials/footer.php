@@ -131,7 +131,7 @@
     size(); tick();
     window.addEventListener('resize', size);
     document.addEventListener('visibilitychange', function () {
-        if (document.hidden) cancelAnimationFrame(raf); else tick();
+        cancelAnimationFrame(raf); if (!document.hidden) tick();
     });
 })();
 </script>
