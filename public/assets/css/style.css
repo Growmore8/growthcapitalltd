@@ -1313,3 +1313,14 @@ ul { margin: 0; padding: 0; list-style: none; }
     .tvpartner__brand { padding: 0 0 22px; border-right: 0; border-bottom: 1px solid rgba(41,98,255,.15); width: 100%; }
     .tvpartner__chips { justify-content: center; }
 }
+
+/* ==========================================================================
+   Christmas: Santa hat on the logo mark (body.is-xmas, 1 Dec – 6 Jan)
+   ========================================================================== */
+.is-xmas .brand__mark { position: relative; overflow: visible; }
+.is-xmas .brand__mark img { border-radius: 10px; }
+.is-xmas .brand__mark::after {
+    content: ""; position: absolute; left: -9px; top: -17px; width: 34px; height: 28px; pointer-events: none;
+    background: url("../images/santa-hat.svg") no-repeat center / contain;
+    transform: rotate(-16deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
+}

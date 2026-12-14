@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset_v('css/style.css') ?>">
 </head>
-<body class="platform-body">
+<body class="platform-body<?= is_christmas() ? ' is-xmas' : '' ?>">
     <main class="platform">
         <div class="platform__panel">
             <a class="brand brand--platform" href="<?= url('/') ?>">

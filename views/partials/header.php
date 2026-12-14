@@ -27,7 +27,7 @@ $pageTitle = $title ?? 'GrowCapital';
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="<?= asset_v('css/style.css') ?>">
 </head>
-<body>
+<body<?= is_christmas() ? ' class="is-xmas"' : '' ?>>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
