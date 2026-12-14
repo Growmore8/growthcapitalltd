@@ -180,7 +180,7 @@ if (!function_exists('is_christmas')) {
     /**
      * Christmas season switch (snowfall + festive hero).
      * config('season.christmas'): true = force on, false = force off,
-     * anything else / unset = automatic, 1 Dec – 6 Jan.
+     * anything else / unset = automatic, 1–31 Dec.
      */
     function is_christmas(): bool
     {
@@ -189,8 +189,7 @@ if (!function_exists('is_christmas')) {
             return $mode;
         }
         $m = (int) date('n');
-        $d = (int) date('j');
 
-        return $m === 12 || ($m === 1 && $d <= 6);
+        return $m === 12; // 1–31 Dec; from 1 Jan the normal site returns automatically
     }
 }

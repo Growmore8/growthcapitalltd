@@ -1,6 +1,6 @@
 <?php if (is_christmas()): ?>
 <?php $xmYear = (int) date('n') === 1 ? (int) date('Y') : (int) date('Y') + 1; ?>
-<!-- ===================== Christmas hero (2 photo slides, auto 1 Dec – 6 Jan) ===================== -->
+<!-- ===================== Christmas hero (2 photo slides, auto 1–31 Dec) ===================== -->
 <link rel="preload" as="image" href="<?= asset_v('images/xmas1-desktop.jpg') ?>" media="(min-width: 941px)">
 <link rel="preload" as="image" href="<?= asset_v('images/xmas1-mobile.jpg') ?>" media="(max-width: 940px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
